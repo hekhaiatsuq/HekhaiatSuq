@@ -753,10 +753,10 @@ async function loadFavs(){
 }
 let chats=[];try{chats=JSON.parse(store.get('chats')||'[]')}catch(e){}
 
-const API_USER='https://script.google.com/macros/s/AKfycbxB2Iz5CXzqPAZhjHievYULvSoYiO3O5gelja8bLJJWs2FghzIbu86iIOu0GrpiY1_F/exec';
-const API_PROD='https://script.google.com/macros/s/AKfycbxMXj2mlAojZ2aU6CS1VFpRuq2XRzOnMpTwYvaJ3X817Xull9nsdLEwsV4wm2PJDrk8nA/exec';
-const API_CHAT='https://script.google.com/macros/s/AKfycbzGZ_V6HMYjInTDixP9YYeArhOY85KjdbmnSg7_iw0qbHhgsMFZ1Sv_D_DIGcNcM18ipQ/exec';
-const API_BAL='https://script.google.com/macros/s/AKfycbz3uH1Ijuz-o8rvQPEgIpCj_otkLU-Yuho1fCa6VLXozcyzI9VZU0Q92rkXFcG8THqj-w/exec';
+const API_USER='https://script.google.com/macros/s/AKfycbwk_InOKrKhL1D9VQ19S-oIrcAG8xxDMjJmvxY0mF9mnnjsWae5xj3bVuStUZGCSwvv/exec';
+const API_PROD='https://script.google.com/macros/s/AKfycbxzWqicnk4k2ZZaz87ua_13ppGVXn58QB6KsNyNb4dKlajJ0_dALxAuZaQCV934FIduZw/exec';
+const API_CHAT='https://script.google.com/macros/s/AKfycbxJqXlCD9PntGs63sZyoeLhC-QxO7W6is08pIKtBAunlHoaD_Yp5qOwe0It7b4BX3JuKg/exec';
+const API_BAL='https://script.google.com/macros/s/AKfycbwbuPiyfmwmlH3nFG4VDsyCZ-gW2oON4ZBGHWIQPYBXqEM40RPgH88dDB_sORu-rwvLwA/exec';
 const API_FAV='https://script.google.com/macros/s/AKfycbwKOX1DR6DjHi-PnoejEcfAZvPaAjCf8OiSJYPhnhNSh3yowlJk7V_emECyM7QIOdMT/exec';
 const MAXC=30000;
 const digits=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
@@ -1147,10 +1147,12 @@ $('#addForm').addEventListener('submit',async e=>{
   try{
   const imgs=[];
   for(const f of files)imgs.push(f.data||await compress(f.file));
+
 const payload = {action:'update', token:S.token, k:editK,
   name:$('#aT').value.trim(), section:$('#aC').value,
   state:$('#aS').value, kind:$('#aK').value, price:+$('#aP').value,
-  desc:$('#aD').value.trim(), delivery:$('#aDl').checked, loc};
+  desc:$('#aD').value.trim(), delivery:$('#aDl').checked, loc,
+  phone:digits($('#aH').value)};
 if (imgs.length) payload.imgs = imgs;   // لا نمسح الصور القديمة
 const r = await post(API_PROD, payload);
 if(!r.ok){if(r.code==='auth')saveSess(null);throw new Error(r.error)}
@@ -1316,6 +1318,12 @@ $('#pActs').addEventListener('click',e=>{
 
 $('#pCancel').onclick=()=>$('#pDlg').close();
 
+$('#pEdit').onclick=async()=>{
+ const p=P[curI];if(!p)return;
+ $('#pDlg').close();
+ await openEdit(p);
+};
+
 async function ensureImgs(p){
  if(!p||p.full||!p.k)return;
  if(p._imgP)return p._imgP;
@@ -1339,8 +1347,7 @@ async function openEdit(p){
   files.forEach(f=>{if(f.url&&f.url.startsWith('blob:'))URL.revokeObjectURL(f.url)});
   files=(p.imgs||[]).filter(okImg).slice(0,4).map(d=>({url:d,data:d}));
   const [r,w]=String(p.l||'').split(' - ');
-  $('#aT').value=p.t;$('#aC').value=p.c;$('#aH').value=p.ph;
-  $('#aH').disabled=true;                    // الاسم والقسم أصبحا قابلين للتعديل
+  $('#aT').value=p.t;$('#aC').value=p.c;$('#aH').value=p.ph;               // الاسم والقسم أصبحا قابلين للتعديل
   $('#aR').value=REG[r]?r:'';fillWil('#aR','#aW',w);
   $('#aP').value=p.p;$('#aS').value=p.s;$('#aDl').checked=!!p.dl;$('#aD').value=p.d||'';
   $('#aK').value=KINDS.includes(p.kd)?p.kd:'';
