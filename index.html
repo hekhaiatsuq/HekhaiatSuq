@@ -758,7 +758,7 @@ async function loadFavs(){
 let chats=[];try{chats=JSON.parse(store.get('chats')||'[]')}catch(e){}
 
 const API_USER='https://script.google.com/macros/s/AKfycbwk_InOKrKhL1D9VQ19S-oIrcAG8xxDMjJmvxY0mF9mnnjsWae5xj3bVuStUZGCSwvv/exec';
-const API_PROD='https://script.google.com/macros/s/AKfycbxzWqicnk4k2ZZaz87ua_13ppGVXn58QB6KsNyNb4dKlajJ0_dALxAuZaQCV934FIduZw/exec';
+const API_PROD='https://script.google.com/macros/s/AKfycbyGnvTbGYdlbHsB7pOljZsPdL34E2KHIDBbegmNu_aTU_DkTehr2Kf1_itQsSbislmH4A/exec';
 const API_CHAT='https://script.google.com/macros/s/AKfycbxJqXlCD9PntGs63sZyoeLhC-QxO7W6is08pIKtBAunlHoaD_Yp5qOwe0It7b4BX3JuKg/exec';
 const API_BAL='https://script.google.com/macros/s/AKfycbwbuPiyfmwmlH3nFG4VDsyCZ-gW2oON4ZBGHWIQPYBXqEM40RPgH88dDB_sORu-rwvLwA/exec';
 const API_FAV='https://script.google.com/macros/s/AKfycbwKOX1DR6DjHi-PnoejEcfAZvPaAjCf8OiSJYPhnhNSh3yowlJk7V_emECyM7QIOdMT/exec';
@@ -1172,7 +1172,8 @@ if(!r.ok){if(r.code==='auth')saveSess(null);throw new Error(r.error)}
   const r=await post(API_PROD,{action:'add',token:S.token,name:$('#aT').value.trim(),section:$('#aC').value,kind:$('#aK').value,state:$('#aS').value,price:+$('#aP').value,desc:$('#aD').value.trim(),delivery:$('#aDl').checked,phone:digits($('#aH').value),loc,imgs});
   if(!r.ok){if(r.code==='auth')saveSess(null);throw new Error(r.error)}
   if(r.bal){S.user={...S.user,...r.bal};saveSess(S)}
-  $('#addDlg').close('done');
+await refreshMe();
+$('#addDlg').close('done');
  }catch(err){
   alert(err.message||'تعذر النشر، حاول مرة أخرى');
  }
