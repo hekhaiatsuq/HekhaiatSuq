@@ -1901,6 +1901,41 @@ loadProducts();
 loadFavs();
 new IntersectionObserver(es=>{if(es[0].isIntersecting)loadProducts(false)},{rootMargin:'400px'}).observe($('#more'));
 
+/* ===== تحديث صامت للمنتجات كل دقيقتين ===== */
+const REFRESH_MS = 120000;           // دقيقتان
+let silentBusy = false, lastRun = Date.now();
+const sig = p => [p.t, p.c, p.p, p.s, p.dl, p.kd, p.l, p.d, p.ph].join('|');
+
+async function silentRefresh(){
+  if (silentBusy || loading || document.hidden) return;      // لا نحدّث والصفحة مخفية أو قيد التحميل
+  if (document.querySelector('dialog[open]')) return;       // لا نحدّث والمستخدم داخل نافذة (تفاصيل، دردشة، إضافة...)
+  silentBusy = true; lastRun = Date.now();
+  const g = gen;
+  try {
+    const r = await (await fetch(API_PROD + '?action=list', {cache:'no-store'})).json();
+    if (g !== gen || !r.ok) return;                          // تغيّر الوضع أثناء الجلب
+    const fresh = r.items.map(x => ({a:'#3F4CFF', b:'#9B5CFF', e:'🏷️', ...x, ph:digits(x.ph), imgs:(x.imgs||[]).filter(okImg)}));
+    const byK = new Map(P.map(p => [String(p.k), p]));
+    const added = []; let changed = false;
+    fresh.forEach(f => {
+      const old = byK.get(String(f.k));
+      if (!old) { added.push(f); return; }
+      if (sig(old) !== sig(f)) changed = true;
+      const imgs = old.imgs, full = old.full;                // نحافظ على الصور المحمّلة
+      Object.assign(old, f);
+      if (full) { old.imgs = imgs; old.full = full; }
+    });
+    if (added.length) { P = added.concat(P); changed = true; }
+    if (changed) render();                                   // نعيد الرسم فقط عند وجود تغيير
+    loadCounts();                                            // تحديث أعداد الأقسام
+  } catch(e) {}
+  finally { silentBusy = false; }
+}
+setInterval(silentRefresh, REFRESH_MS);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && Date.now() - lastRun > REFRESH_MS) silentRefresh();   // عند العودة للصفحة
+});
+  
 document.addEventListener('click',e=>{
  const nv=e.target.closest('.nav');
  if(!nv)return;
@@ -1912,6 +1947,7 @@ document.addEventListener('click',e=>{
  s.querySelector('.slides').style.transform='translateX('+(-k*100)+'%)';
  s.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j===k));
 },true);
+
 
 /* ===== الشريط السفلي داخل كل النوافذ ===== */
 const NAVMAP={home:'bHome',chat:'bChat',add:'bAdd',filter:'bFilter',user:'bUser'};
