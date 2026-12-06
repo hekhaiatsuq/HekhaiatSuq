@@ -7,32 +7,31 @@
 <link id="bsCss" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
 <title>حكاية سوق</title>
-<meta name="description" content="بيع وشراء كل شيء في موقع آمن وسهل">
-
-<!-- معاينة الرابط (واتساب وفيسبوك وغيرها) -->
-<meta property="og:type" content="website">
-<meta property="og:locale" content="ar_AR">
-<meta property="og:site_name" content="حكاية سوق">
-<meta property="og:title" content="حكاية سوق">
-<meta property="og:description" content="بيع وشراء كل شيء في موقع آمن وسهل">
-<meta property="og:url" content="https://HekhaiatSuq.github.io/HekhaiatSuq/">
-<meta property="og:image" content="https://HekhaiatSuq.github.io/HekhaiatSuq/og-image.png">
-<meta property="og:image:secure_url" content="https://HekhaiatSuq.github.io/HekhaiatSuq/og-image.png">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="شعار حكاية سوق">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="حكاية سوق">
-<meta name="twitter:description" content="بيع وشراء كل شيء في موقع آمن وسهل">
-<meta name="twitter:image" content="https://HekhaiatSuq.github.io/HekhaiatSuq/og-image.png">
-
-<!-- الأيقونات -->
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" as="image" href="icon-192.png">
+<meta name="description" content="بيع وشراء كل شئ في موقع آمن وسهل">
+<!-- معاينة الرابط (واتساب وفيسبوك وغيرها) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حكاية سوق">
+<meta property="og:title" content="حكاية سوق">
+<meta property="og:description" content="بيع وشراء كل شئ من موقع آمن وسهل">
+<meta property="og:url" content="https://HekhaiatSuq.github.io/HekhaiatSuq/">
+<meta property="og:image" content="https://HekhaiatSuq.github.io/HekhaiatSuq/icon-512.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<!-- تويتر / X -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://HekhaiatSuq.github.io/HekhaiatSuq/icon-512.png">
+<!-- أيقونة التبويب -->
+<link rel="icon" type="image/png" href="icon-512.png">
+ 
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1e3c72">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -399,6 +398,10 @@ body.splashing #ldr{display:none!important}
 .dlbtn svg{width:20px;height:20px}
 .dlbtn:active{transform:scale(.9);filter:brightness(1.3)}
 .dlbtn:disabled{opacity:.5;cursor:wait}
+#mGrid .card .body{display:flex;flex-direction:column;flex:1}
+#mGrid .card .edb{margin-top:auto}
+#mGrid .card .dts{margin-bottom:8px}
+ 
 
 /* ===== زر تثبيت التطبيق (أسفل النافذة) ===== */
 /* ===== زر تثبيت التطبيق (أسفل النافذة) ===== */
@@ -671,6 +674,10 @@ var srcs=[
     <input id="prPhone" disabled aria-label="رقم الهاتف">
     <input id="prName" maxlength="24" placeholder="اسم المستخدم" aria-label="الاسم">
     <div class="emrow">
+  <input id="prPass" type="password" placeholder="كلمة المرور" aria-label="كلمة المرور" autocomplete="new-password">
+  <button type="button" class="btn ghost" id="prEye" aria-label="إظهار / إخفاء">👁</button>
+</div>
+    <div class="emrow">
   <input id="prEmail" type="email" placeholder="البريد الإلكتروني" aria-label="البريد">
   <button type="button" class="btn" id="prSend">رمز التحقق</button>
 </div>
@@ -750,10 +757,10 @@ async function loadFavs(){
 }
 let chats=[];try{chats=JSON.parse(store.get('chats')||'[]')}catch(e){}
 
-const API_USER='https://script.google.com/macros/s/AKfycby-ChRuLC_RvabePlY6OSUNL_WY52lWpnLHDm6rv8QbcPFPrZ5pjfCv-UwRIUIZybWa/exec';
-const API_PROD='https://script.google.com/macros/s/AKfycbwpsjTP2CJ0QlNJ5gd8HYBJJtlLCAbJMh99GEhdfy5jweJb40YT73Xn3x8QBLfaHJsFIA/exec';
-const API_CHAT='https://script.google.com/macros/s/AKfycbxKijdpodsJcbYxZSTyosj32hDUo8cFvXcKxP1oXCRVO-jAYcXz8ahmFs1dqy4d7RiIMA/exec';
-const API_BAL='https://script.google.com/macros/s/AKfycbxUEIsMtvnZzcaXN-7tewY4FOm9AHZV00CYBhD5VL7cIba29aqKrOFUWUItmilmJXySpw/exec';
+const API_USER='https://script.google.com/macros/s/AKfycbwk_InOKrKhL1D9VQ19S-oIrcAG8xxDMjJmvxY0mF9mnnjsWae5xj3bVuStUZGCSwvv/exec';
+const API_PROD='https://script.google.com/macros/s/AKfycbyGnvTbGYdlbHsB7pOljZsPdL34E2KHIDBbegmNu_aTU_DkTehr2Kf1_itQsSbislmH4A/exec';
+const API_CHAT='https://script.google.com/macros/s/AKfycbxJqXlCD9PntGs63sZyoeLhC-QxO7W6is08pIKtBAunlHoaD_Yp5qOwe0It7b4BX3JuKg/exec';
+const API_BAL='https://script.google.com/macros/s/AKfycbwbuPiyfmwmlH3nFG4VDsyCZ-gW2oON4ZBGHWIQPYBXqEM40RPgH88dDB_sORu-rwvLwA/exec';
 const API_FAV='https://script.google.com/macros/s/AKfycbwKOX1DR6DjHi-PnoejEcfAZvPaAjCf8OiSJYPhnhNSh3yowlJk7V_emECyM7QIOdMT/exec';
 const MAXC=30000;
 const digits=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
@@ -1069,7 +1076,7 @@ $('#loginForm').addEventListener('submit',async e=>{
  try{
   const r=await post(API_USER,{action:'forgot',phone:ph,email:em});
   if(!r.ok)err.textContent=r.error||'حدث خطأ';
-  else{err.style.color='var(--wa)';err.textContent='تم إرسال كلمة المرور الجديدة إلى بريدك';setTimeout(()=>{err.style.color='';setMode(false)},2500)}
+  else{err.style.color='var(--wa)';err.textContent='تم إرسال كلمة المرور إلى بريدك';setTimeout(()=>{err.style.color='';setMode(false)},2500)}
  }catch(x){err.textContent='تعذر الاتصال بالخادم'}
  btn.disabled=false;
  return;
@@ -1144,10 +1151,12 @@ $('#addForm').addEventListener('submit',async e=>{
   try{
   const imgs=[];
   for(const f of files)imgs.push(f.data||await compress(f.file));
+
 const payload = {action:'update', token:S.token, k:editK,
   name:$('#aT').value.trim(), section:$('#aC').value,
   state:$('#aS').value, kind:$('#aK').value, price:+$('#aP').value,
-  desc:$('#aD').value.trim(), delivery:$('#aDl').checked, loc};
+  desc:$('#aD').value.trim(), delivery:$('#aDl').checked, loc,
+  phone:digits($('#aH').value)};
 if (imgs.length) payload.imgs = imgs;   // لا نمسح الصور القديمة
 const r = await post(API_PROD, payload);
 if(!r.ok){if(r.code==='auth')saveSess(null);throw new Error(r.error)}
@@ -1163,7 +1172,8 @@ if(!r.ok){if(r.code==='auth')saveSess(null);throw new Error(r.error)}
   const r=await post(API_PROD,{action:'add',token:S.token,name:$('#aT').value.trim(),section:$('#aC').value,kind:$('#aK').value,state:$('#aS').value,price:+$('#aP').value,desc:$('#aD').value.trim(),delivery:$('#aDl').checked,phone:digits($('#aH').value),loc,imgs});
   if(!r.ok){if(r.code==='auth')saveSess(null);throw new Error(r.error)}
   if(r.bal){S.user={...S.user,...r.bal};saveSess(S)}
-  $('#addDlg').close('done');
+await refreshMe();
+$('#addDlg').close('done');
  }catch(err){
   alert(err.message||'تعذر النشر، حاول مرة أخرى');
  }
@@ -1313,6 +1323,12 @@ $('#pActs').addEventListener('click',e=>{
 
 $('#pCancel').onclick=()=>$('#pDlg').close();
 
+$('#pEdit').onclick=async()=>{
+ const p=P[curI];if(!p)return;
+ $('#pDlg').close();
+ await openEdit(p);
+};
+
 async function ensureImgs(p){
  if(!p||p.full||!p.k)return;
  if(p._imgP)return p._imgP;
@@ -1336,8 +1352,7 @@ async function openEdit(p){
   files.forEach(f=>{if(f.url&&f.url.startsWith('blob:'))URL.revokeObjectURL(f.url)});
   files=(p.imgs||[]).filter(okImg).slice(0,4).map(d=>({url:d,data:d}));
   const [r,w]=String(p.l||'').split(' - ');
-  $('#aT').value=p.t;$('#aC').value=p.c;$('#aH').value=p.ph;
-  $('#aH').disabled=true;                    // الاسم والقسم أصبحا قابلين للتعديل
+  $('#aT').value=p.t;$('#aC').value=p.c;$('#aH').value=p.ph;               // الاسم والقسم أصبحا قابلين للتعديل
   $('#aR').value=REG[r]?r:'';fillWil('#aR','#aW',w);
   $('#aP').value=p.p;$('#aS').value=p.s;$('#aDl').checked=!!p.dl;$('#aD').value=p.d||'';
   $('#aK').value=KINDS.includes(p.kd)?p.kd:'';
@@ -1779,11 +1794,18 @@ function paintEm(){
  if(ver){$('#prCodeRow').classList.add('hide');emMsg('✓ تم التحقق بنجاح',true)}
 }
 
+let expT=null;
+function hideCodeRow(){
+ clearTimeout(expT);
+ $('#prCodeRow').classList.add('hide');$('#prCode').value='';
+}
+
 $('#prEmail').addEventListener('input',()=>{
- $('#prCodeRow').classList.add('hide');$('#prCode').value='';emMsg('');
+ hideCodeRow();emMsg('');
  $('#prSend').classList.remove('hide');
  paintEm();
 });
+
 $('#prSend').onclick=async()=>{
  const em=$('#prEmail').value.trim(),btn=$('#prSend');
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){emMsg('أدخل بريدًا إلكترونيًا صحيحًا');return}
@@ -1796,32 +1818,34 @@ $('#prSend').onclick=async()=>{
   }
   $('#prCodeRow').classList.remove('hide');$('#prCode').focus();
   emMsg('تم إرسال الرمز إلى بريدك',true);
-  let n=60;const old='رمز التحقق';btn.textContent=old+' ('+n+')';
-  clearInterval(emT);
-  emT=setInterval(()=>{
-   n--;
-   if(n<=0){clearInterval(emT);btn.disabled=false;btn.textContent=old}
-   else btn.textContent=old+' ('+n+')';
-  },1000);
+  btn.disabled=false;
+  // بعد 5 دقائق يختفي حقل الرمز وزر التأكيد
+  clearTimeout(expT);
+  expT=setTimeout(()=>{hideCodeRow();emMsg('')},300000);
  }catch(x){emMsg('تعذر الاتصال بالخادم');btn.disabled=false}
 };
+
 async function verifyEm(){
  const code=$('#prCode').value.trim(),btn=$('#prVerify');
  if(code.length<6){emMsg('أدخل الرمز المكوّن من 6 أرقام');return}
  btn.disabled=true;
  try{
-  const r=await post(API_USER,{action:'verifycode',token:S.token,email:$('#prEmail').value.trim(),code});
+  const em=$('#prEmail').value.trim();
+  const r=await post(API_USER,{action:'verifycode',token:S.token,email:em,code});
   if(!r.ok){
    if(r.code==='auth'){saveSess(null);$('#prDlg').close();return}
    emMsg(r.error||'الرمز غير صحيح');
   }else{
-   emOk=$('#prEmail').value.trim();
-   clearInterval(emT);$('#prSend').disabled=false;$('#prSend').textContent='رمز التحقق';
-   $('#prCode').value='';paintEm();
+   emOk=em;
+   if(r.user){S.user=r.user;saveSess(S)}    // البريد حُفظ تلقائيًا في بيانات المستخدم
+   hideCodeRow();
+
+   paintEm();
   }
  }catch(x){emMsg('تعذر الاتصال بالخادم')}
  btn.disabled=false;
 }
+
 $('#prVerify').onclick=verifyEm;
 $('#prCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();verifyEm()}});
 
@@ -1846,8 +1870,20 @@ $('#prSend').classList.remove('hide');paintEm();
  $('#prR').value=REG[r]?r:'';fillWil('#prR','#prW',w);
  drawPr(u.image);
  $('#prErr').textContent='';
+  $('#prPass').value='';$('#prPass').type='password';$('#prEye').textContent='👁';
+ $('#prPass').placeholder='جارٍ التحميل…';prPass0='';
+ post(API_USER,{action:'mypass',token:S.token},true).then(r=>{
+  $('#prPass').placeholder='كلمة المرور';
+  if(r&&r.ok){prPass0=r.pass;$('#prPass').value=r.pass}
+ }).catch(()=>{$('#prPass').placeholder='كلمة المرور'});
  $('#prDlg').showModal();
 }
+let prPass0='';
+$('#prEye').onclick=()=>{
+ const i=$('#prPass'),show=i.type==='password';
+ i.type=show?'text':'password';
+ $('#prEye').textContent=show?'🙈':'👁';
+};
 $('#profBtn').onclick=openProfile;
 $('#userBox').onclick=openProfile;
 $('#uHi').onclick=openProfile;
@@ -1870,6 +1906,8 @@ $('#prForm').addEventListener('submit',async e=>{
  const rg=$('#prR').value,wl=$('#prW').value;
  if(!name){err.textContent='أدخل الاسم';return}
  if(!rg||!wl){err.textContent='اختر المنطقة والولاية';return}
+  const pw=$('#prPass').value.trim();
+ if(pw&&pw!==prPass0&&pw.length<6){err.textContent='كلمة المرور 6 أحرف على الأقل';return}
  const saved=String(S.user.email||'');
  const body={action:'update',token:S.token,name,loc:rg+' - '+wl};
  let skipped=false;
@@ -1878,6 +1916,7 @@ $('#prForm').addEventListener('submit',async e=>{
   else skipped=true;                  // لم يتم التحقق: لا يُحفظ
  }
  if(prImg!==undefined)body.image=prImg;
+  if(pw&&pw!==prPass0)body.pass=pw;   // تُرسل فقط إذا تغيّرت
  btn.disabled=true;
  try{
   const r=await post(API_USER,body);
@@ -1901,41 +1940,6 @@ loadProducts();
 loadFavs();
 new IntersectionObserver(es=>{if(es[0].isIntersecting)loadProducts(false)},{rootMargin:'400px'}).observe($('#more'));
 
-/* ===== تحديث صامت للمنتجات كل دقيقتين ===== */
-const REFRESH_MS = 120000;           // دقيقتان
-let silentBusy = false, lastRun = Date.now();
-const sig = p => [p.t, p.c, p.p, p.s, p.dl, p.kd, p.l, p.d, p.ph].join('|');
-
-async function silentRefresh(){
-  if (silentBusy || loading || document.hidden) return;      // لا نحدّث والصفحة مخفية أو قيد التحميل
-  if (document.querySelector('dialog[open]')) return;       // لا نحدّث والمستخدم داخل نافذة (تفاصيل، دردشة، إضافة...)
-  silentBusy = true; lastRun = Date.now();
-  const g = gen;
-  try {
-    const r = await (await fetch(API_PROD + '?action=list', {cache:'no-store'})).json();
-    if (g !== gen || !r.ok) return;                          // تغيّر الوضع أثناء الجلب
-    const fresh = r.items.map(x => ({a:'#3F4CFF', b:'#9B5CFF', e:'🏷️', ...x, ph:digits(x.ph), imgs:(x.imgs||[]).filter(okImg)}));
-    const byK = new Map(P.map(p => [String(p.k), p]));
-    const added = []; let changed = false;
-    fresh.forEach(f => {
-      const old = byK.get(String(f.k));
-      if (!old) { added.push(f); return; }
-      if (sig(old) !== sig(f)) changed = true;
-      const imgs = old.imgs, full = old.full;                // نحافظ على الصور المحمّلة
-      Object.assign(old, f);
-      if (full) { old.imgs = imgs; old.full = full; }
-    });
-    if (added.length) { P = added.concat(P); changed = true; }
-    if (changed) render();                                   // نعيد الرسم فقط عند وجود تغيير
-    loadCounts();                                            // تحديث أعداد الأقسام
-  } catch(e) {}
-  finally { silentBusy = false; }
-}
-setInterval(silentRefresh, REFRESH_MS);
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && Date.now() - lastRun > REFRESH_MS) silentRefresh();   // عند العودة للصفحة
-});
-  
 document.addEventListener('click',e=>{
  const nv=e.target.closest('.nav');
  if(!nv)return;
@@ -1947,7 +1951,6 @@ document.addEventListener('click',e=>{
  s.querySelector('.slides').style.transform='translateX('+(-k*100)+'%)';
  s.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j===k));
 },true);
-
 
 /* ===== الشريط السفلي داخل كل النوافذ ===== */
 const NAVMAP={home:'bHome',chat:'bChat',add:'bAdd',filter:'bFilter',user:'bUser'};
@@ -2114,7 +2117,7 @@ const EN={
 "أدخل رقم هاتف صحيحًا":"Enter a valid phone number","أدخل رقم هاتف صحيحًا مع المفتاح":"Enter a valid phone number with country code",
 "أدخل بريدًا إلكترونيًا صحيحًا":"Enter a valid email","كلمة المرور 6 أحرف على الأقل":"Password must be at least 6 characters",
 "أدخل الاسم واختر المنطقة والولاية":"Enter your name and choose region and wilayat","أدخل الاسم":"Enter your name",
-"اختر المنطقة والولاية":"Choose region and wilayat","تم إرسال كلمة المرور الجديدة إلى بريدك":"The new password was sent to your email",
+"اختر المنطقة والولاية":"Choose region and wilayat","تم إرسال كلمة المرور إلى بريدك":"The password was sent to your email",
 "تعذر معالجة الصورة":"Could not process the image","تعذر تصغير الصورة بما يكفي":"Could not shrink the image enough","ملف الصورة غير صالح":"Invalid image file",
 "تعذر إرسال الرمز":"Could not send the code","تم إرسال الرمز إلى بريدك":"Code sent to your email","أدخل الرمز المكوّن من 6 أرقام":"Enter the 6-digit code",
 "الرمز غير صحيح":"Incorrect code","✓ تم التحقق بنجاح":"✓ Verified successfully","تعذر الحفظ":"Could not save",
